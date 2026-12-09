@@ -7,5 +7,13 @@ resource "aws_ec2_instance_connect_endpoint" "ec2_instance_connect_endpoints" {
   region             = each.value.region
   security_group_ids = each.value.security_group_ids
   tags               = each.value.tags
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
 }
 
